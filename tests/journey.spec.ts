@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 
-test('all lessons, experiments, progress and quiz work', async ({ page }) => {
+test('all lessons, experiments, progress and quiz work', async ({ page, hasTouch }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
-  const response = await page.goto('./')
+  const response = await page.goto('./', {waitUntil: 'domcontentloaded'})
   expect(response?.ok()).toBe(true)
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   const nav = page.getByRole('navigation', {name: '課程'})
@@ -44,9 +44,9 @@ test('all lessons, experiments, progress and quiz work', async ({ page }) => {
     await expect(slider).toHaveValue(phase)
     if (phase === '90' || phase === '270') await expect(lesson.getByText('50%', {exact: true})).toHaveCount(2)
   }
-  await slider.tap({ position: { x: 20, y: 20 }, force: true }).catch(async () => {
-    await slider.click({position: {x: 20, y: 20}})
-  })
+  const sliderPosition = { position: { x: 20, y: 22 } }
+  if (hasTouch) await slider.tap(sliderPosition)
+  else await slider.click(sliderPosition)
   await expect(slider).not.toHaveValue('180')
   await button('180°').click()
   await button('試測 1 次').click()

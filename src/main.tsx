@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { lessons, questions } from './content'
 import { applyGate, bellShot, interference, measure, percent, zero } from './quantum'
@@ -19,9 +20,9 @@ function App() {
   const [done, setDone] = useState(readProgress)
   const lesson = lessons[active]
   const Panel = panels[active]
-  function open(index: number, focus = true) {
-    setActive(index)
-    if (focus) requestAnimationFrame(() => document.getElementById('lesson-title')?.focus())
+  function open(index: number) {
+    flushSync(() => setActive(index))
+    document.getElementById('lesson-title')?.focus()
   }
   useEffect(() => {
     try { localStorage.setItem('jet-quest-v1', JSON.stringify(done)) } catch { /* Storage can be unavailable. */ }
@@ -182,13 +183,13 @@ function Quiz({ onPerfect }: { onPerfect: () => void }) {
   const score = answers.filter((answer, i) => answer === questions[i].answer).length
   function advance() {
     if (index === questions.length - 1 && score === questions.length) onPerfect()
-    setIndex(index + 1)
-    requestAnimationFrame(() => document.getElementById('question')?.focus())
+    flushSync(() => setIndex(index + 1))
+    document.getElementById('question')?.focus()
   }
   if (!current) return <div className="lab">
     <h3 id="question" tabIndex={-1}>任務成績　{score} / {questions.length}</h3>
     <p>{score === questions.length ? '全答對！你已完成測驗任務。' : '可以重試測驗，或從課程路線回到實驗。'}</p>
-    <button className="primary" onClick={() => { setAnswers([]); setIndex(0); requestAnimationFrame(() => document.getElementById('question')?.focus()) }}>重新挑戰</button>
+    <button className="primary" onClick={() => { flushSync(() => { setAnswers([]); setIndex(0) }); document.getElementById('question')?.focus() }}>重新挑戰</button>
   </div>
   return <div className="lab">
     <p className="kicker">第 {index + 1} 題 / {questions.length}</p>
