@@ -6,7 +6,7 @@ export default defineConfig({
   retries: 0,
   use: { baseURL: liveUrl || 'http://127.0.0.1:4190' },
   webServer: liveUrl ? undefined : {
-    command: 'npx vite preview --host 127.0.0.1 --port 4190 --strictPort',
+    command: 'python3 -m http.server 4190 --bind 127.0.0.1 --directory dist',
     url: 'http://127.0.0.1:4190'
   },
   projects: [

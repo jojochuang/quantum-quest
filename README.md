@@ -6,7 +6,7 @@
 
 ## 開發與驗證
 
-使用 Node.js 24。執行 `npm ci`、`npm run dev` 啟動開發伺服器。`npm test` 檢查模擬數學，`npm run build` 進行型別檢查並建置靜態網站。安裝 Chromium 和 WebKit 後，執行 `npm run test:browser` 測試桌面及手機版。設定 `QUEST_TEST_URL` 可對已部署網址執行同一套測試。
+使用 Node.js 24。執行 `npm ci`、`npm run dev` 啟動開發伺服器。`npm test` 檢查模擬數學，`npm run build` 進行型別檢查並建置靜態網站。安裝 Python 3 並執行 `npx playwright install chromium webkit` 後，執行 `npm run test:browser` 測試桌面及手機版。設定 `QUEST_TEST_URL` 可對已部署網址執行同一套測試。
 
 ## 部署
 
