@@ -11,7 +11,9 @@ export function applyGate([a, b]: Qubit, gate: Gate): Qubit {
 }
 
 export function measure(state: Qubit, random = Math.random()): 0 | 1 {
-  return random < state[0] ** 2 ? 0 : 1
+  const zeroWeight = state[0] ** 2
+  const oneWeight = state[1] ** 2
+  return random < zeroWeight / (zeroWeight + oneWeight) ? 0 : 1
 }
 
 export function interference(degrees: number): number {
