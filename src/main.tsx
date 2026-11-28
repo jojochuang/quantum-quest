@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { lessons, questions } from './content'
 import { applyGate, bellShot, interference, measure, percent, zero } from './quantum'
 import type { Gate, Qubit } from './quantum'
+import { Theory } from './Theory'
 import './style.css'
 
 const panels = [Bits, Interference, Entanglement, Hardware, Quiz]
@@ -63,6 +64,7 @@ function App() {
             <h2 id="lesson-title" tabIndex={-1}>{lesson.title}</h2>
             <p>{lesson.lead}</p>
           </div>
+          <Theory key={`theory-${active}`} lesson={active} />
           <Panel key={active} onPerfect={() => setDone(previous => previous.includes(4) ? previous : [...previous, 4])} />
           {active < 4 && <div className="next-row">
             <button className="primary" onClick={() => { setDone(previous => previous.includes(active) ? previous : [...previous, active]); open(active + 1) }}>

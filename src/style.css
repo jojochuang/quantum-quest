@@ -152,3 +152,26 @@ footer { display: flex; flex-wrap: wrap; gap: .45rem 1rem; justify-content: spac
   :root { scroll-behavior: auto; }
   .prob-track div { transition: none; }
 }
+
+.theory { border: 1px solid #696194; background: #25234a; border-radius: 11px; margin-bottom: 1.15rem; }
+.theory summary { padding: .85rem 1.05rem; min-height: 48px; font-weight: 780; color: var(--lavender); cursor: pointer; }
+.theory-body { padding: .25rem clamp(.85rem, 2.5vw, 1.4rem) 1.1rem; }
+.theory h4 { margin: .55rem 0 .5rem; font-size: 1.1rem; }
+.theory p { margin-bottom: .85rem; }
+.theory-body > :last-child { margin-bottom: 0; }
+.equation { padding: .65rem .8rem; background: var(--inset); border-inline-start: 3px solid var(--mint); color: var(--lavender); font: 1.05rem/1.75 ui-monospace, monospace; overflow-wrap: anywhere; }
+.symbols { margin: .5rem 0 1.05rem; }
+.symbols > div { display: grid; grid-template-columns: minmax(5.2rem, auto) 1fr; gap: .7rem; }
+.symbols dd { margin: 0; }
+.theory-explorer { border-top: 1px solid var(--line); padding-top: .65rem; }
+.theory-demo { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 1.45rem; }
+.vector-plot { position: relative; width: 105px; height: 105px; margin: 0 .7rem .7rem .55rem; border-left: 1px solid #9691ba; border-bottom: 1px solid #9691ba; background: linear-gradient(#aba1dd26 1px,transparent 1px),linear-gradient(90deg,#aba1dd26 1px,transparent 1px); background-size: 24px 24px; background-position: left bottom; color: var(--lavender); }
+.vector-alpha,.vector-beta { position: absolute; font: .9rem ui-monospace, monospace; }
+.vector-alpha { right: 0; bottom: -1.25rem; }
+.vector-beta { left: -.9rem; top: 0; }
+.state-vector { position: absolute; bottom: -1px; left: -1px; width: 96px; height: 3px; background: var(--mint); transform-origin: left center; }
+.state-vector::after { position: absolute; right: -1px; top: -3px; content: ''; border: 5px solid transparent; border-left: 8px solid var(--mint); border-right: 0; }
+.theory-result { display: grid; gap: .3rem; margin-top: .7rem; }
+@media (max-width: 530px) {
+  .theory-demo { grid-template-columns: 1fr; gap: .9rem; }
+}
